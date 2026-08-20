@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技术简历模板</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <section class="page" aria-label="简历第一页">
+        <header class="identity">
+          <div>
+            <h1>[姓名]</h1>
+            <div class="identity-lines">
+              <div class="identity-line emphasis"><img class="identity-icon" src="./assets/github.svg" alt=""><span>github.com/LofiSu (Apache Fory Committer <span class="separator">|</span> Maintainer of ByteDance/DeerFlow)</span></div>
+              <div class="identity-line"><img class="identity-icon" src="./assets/graduation-cap.svg" alt=""><span>中南民族大学（中央部委院校）威斯康星州立大学合办软件工程创新人才实验班 <span class="separator">|</span> 2023年–2026年（本科跳级毕业）</span></div>
+            </div>
+          </div>
+        </header>
+
+        <h2 class="section-heading">实习经历</h2>
+        <p class="lead">实习期间多篇论文解析及技术文章产出到内部论坛，多次登上公司《LLM技术周刊》与部门团队号优秀征文榜单，荣登 ByteTech 首页文章周榜 13 次，ByteTech 作者等级 LV8，2025 年字节跳动优秀技术创作者榜第 13 名。</p>
+        <p class="repo-line"><a href="https://github.com/bytedance/deer-flow">github.com/bytedance/deer-flow ⭐ stars 7.6k · forks 10.3k</a></p>
+        <ul class="primary-list">
+          <li><strong>项目简介：</strong>字节排名第一的开源 <strong>Long-Horizon Agent Harness</strong> 项目，能够研究、编码与创作，内置 <strong>AIOSandBox</strong> 沙箱化执行环境、可插拔 <strong>Skill</strong> 体系、跨会话长期记忆、动态 <strong>Sub-agent</strong> 调度与系统性 <strong>Context Engineering</strong>，可处理多层级 <strong>long-horizon</strong> 任务。</li>
+          <li><strong>我的职责：</strong><strong>作为项目 owner 核心作者之一，主导 1.0 到 2.0 的架构升级与迭代</strong>
+            <ul class="compact">
+              <li><strong>1.0（Multi-Agent + ReAct 风格 Agent）：</strong>Coordinator（意图识别）→ Planner → Research Team（Researcher / Coder 支持 MCP 动态扩展外部工具）→ Reporter（汇总上下文生成最终报告）；Prompt 由 OpenAI Meta Prompt 生成。</li>
+              <li><strong>2.0（Agent Teams Harness + Middleware Chain + Skill System + Context Engineering）：</strong>
+                <ul>
+                  <li><strong>Agent Teams Harness：</strong>相比 1.0 五节点固定流水线，2.0 改为<strong>单一 Lead Agent 统一决策</strong>；<code>system_prompt</code> <strong>动态写入</strong>按当前启用的 Skill 列表、跨会话持久化记忆、Sub-agent 并发规则组装；Lead Agent 通过 <code>task</code> 工具触发 <strong>SubagentExecutor</strong> 新起独立 Agent 实例；<strong>调度与执行双线程池分离，最多 3 并发 / 单任务超时 900s</strong>；完成后压缩摘要回传 Lead Agent。</li>
+                  <li><strong>Middleware Chain：</strong>1.0 上下文压缩 / 沙箱 / 记忆逻辑散落各处，2.0 抽成 <strong>11 层有序流水线</strong>，新增或修改能力只动对应层，Agent 推理代码零改动（ThreadData → Uploads → Sandbox → DanglingToolCall → Summarization → Todo → Title → Memory → ViewImage → SubagentLimit → Clarification）。</li>
+                  <li><strong>Skill System：</strong>每个 Skill 是<strong>一个目录</strong>，内含 <code>SKILL.md</code>；<code>system_prompt</code> 只注入索引，Agent 按需 <code>read_file</code> 渐进加载，避免<strong>全量注入</strong> token 爆炸；支持自定义 Skill，<code>custom/</code> 下新增目录即可扩展。</li>
+                  <li><strong>Context Engineering：Write</strong>——中间结果写入文件系统，索引 / 规则每轮注入 <code>system_prompt</code>；<strong>Select</strong>——按 token 预算从 <code>memory.json</code> 裁剪注入记忆、Skill 按需读全文；<strong>Compress</strong>——超限调轻量 LLM 压缩历史 + 异步提炼持久化记忆；<strong>Isolate</strong>——Sub-agent 仅见任务描述，结果摘要回传，沙箱按 <code>thread_id</code> 隔离。</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <article class="experience">
+          <div class="company-bar theme-1"><span class="brand-icon" aria-hidden="true">♪</span><span>抖音AI基建 - AI4SE基座算法&amp;Infra --- 2025.12 - 2026.4</span></div>
+          <h3 class="project-title">AgentScaling for SFT &amp; RL <span class="separator">|</span> MultiModel Relay + Multi-Scaffold Diverse Trajectory Synthesis Pipeline</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景与目标：</strong>
+              <ul>
+                <li>单一模型轨迹风格单一易过拟合——借鉴「Mix Diverse GPTs」，引入多种 scaffold 提供风格不同的轨迹，artifacts 生成任务上混合训练已验证<strong>有显著收益；目标：规模化合成覆盖多 scaffold 的高质量多样化轨迹</strong>。</li>
+                <li>针对 <strong>Claude Opus 4.6</strong> 连续失败 3 次以上的难题，用按力和定位策略提升通过率，<strong>降低重复推理成本；目标：提升难题通过率，降低重复推理成本</strong>。</li>
+              </ul>
+            </li>
+            <li><strong>我的职责：项目 owner，完全负责从 0 到 1 设计并落地以下系统架构与技术链路（CLI：<code>relay run → export</code>）：</strong>
+              <ul>
+                <li><strong>多 scaffold 统一适配：</strong>统一 Agent 接口接入 10+ scaffold（codex / claude_code / cline 等），新增 scaffold 实现统一 <code>run / get_answer</code> 接口即可接入。</li>
+                <li><strong><code>relay run</code> 执行引擎：</strong>同一 Docker 容器内多 LLM 顺序接力，共享代码现场。切换策略为<strong>三阶段交换</strong>：规则压缩历史为 ~12k 结构化文本 → LLM 以 <strong>gold patch 为隐形顾问生成 RFC（复盘）+ Plan A/B/C</strong> → 裁剪对话为首条任务描述 + handoff 消息作为下一模型输入；可选每轮 <strong>Test-in-Loop</strong> 提取 patch 评测，失败则注入失败报告给下一模型继续。</li>
+                <li><strong>上下文压缩 + Checkpoint 续跑：</strong>超 180k 触发 Micro compact，超 250k 触发 LLM 兜底；每轮 checkpoint，中断后可从上次模型续跑。</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3 class="project-title">Agent Tracer Evaluation for SFT &amp; RL <span class="separator">|</span> Trajectory Diagnosis + Rubric Eval and Wash Pipeline</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景与目标：</strong>多模型 MultiSWEBench 完成率接近，但 Agentic 能力（规划 / 工具链效率 / 错误恢复 / patch 质量）参差不齐；<strong>目标：用 Rubric 评判标准逐 check 打分，筛选高质量轨迹片段用于 SFT / RL 训练</strong>。</li>
+            <li><strong>我的职责：项目 owner，完全负责从 0 到 1 设计并落地系统架构与技术链路（CLI：<code>evaluate run → wash → export</code>）：</strong>
+              <ul>
+                <li><strong>LLM-as-Judge 评估引擎：</strong>按 check 类型分组 batch 减少 API 调用，规则类 check 零 LLM 直接判断，失败时回退逐条补全；支持多模型投票；遇 429 自动退避重试，并发数与请求频率双重限流。</li>
+                <li><strong>Failure Onset 定位：</strong>Agent 失败根因是能定位相关代码证据但无法正确解读并转化为行动（<strong>Evidence-to-Action Gap</strong>）；通过将 Rubric check 逐步骤打分定位到具体轮次，自动识别 failure onset（首次出现错误决策的步骤），过滤 onset 后的级联失败片段，只保留 onset 前的高质量决策轨迹用于训练。</li>
+                <li><strong>轨迹压缩：</strong>逐轮按内容类型差异化截断；超 180k token 触发 micro compact；超 250k 触发 LLM 总结兜底，保留首条 USER 消息与失败报告。</li>
+                <li><strong>增量续跑 + wash / export：</strong>自动增量补全未完成 check；按 CSR / ISR / Score / Effective Action Ratio（有效工具调用占比）多维 Top-K 筛选 + 早期质量评估，导出 pkl 格式。<strong>Benchmark 指标：Agentic Rubric 模型区分度 35%，Failure Onset 定位后高质量决策片段占比提升，用于 SFT/RL 的轨迹通过率与 patch 质量显著优于未筛选基线。</strong></li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3 class="project-title">SWE 等系列 Benchmark 评测服务化改造 <span class="separator">|</span> 接入字节云 AIPaaS 容器平台</h3>
+          <ul class="primary-list compact"><li><strong>我的职责：</strong>项目 owner，将分散的本地评测接入 AIPaaS 云容器统一入口：spec 配置 → <code>CreateSession</code> 申请隔离容器 → 还原仓库 → Agent 修复 → diff 送测 → 异步轮询 → 返回结构化结果，供主业务按需调用。</li></ul>
+        </article>
+      </section>
+
+      <section class="page dense" aria-label="简历第二页">
+        <article class="experience">
+          <div class="company-bar theme-2">
+            <span class="brand-icon" aria-hidden="true">♪</span>
+            <span>抖音电商-营销&amp;互动玩法 --- 2025.5 - 2025.9 <span class="separator">|</span> 产运Agent <span class="separator">|</span> B端研发平台&amp;C端互动玩法频道页</span>
+            <a class="details-link" href="https://github.com/LofiSu/ecom">业务需求详细内容 → github.com/LofiSu/ecom</a>
+          </div>
+          <h3 class="project-title">EC-Monica 电商产运 Agent</h3>
+          <ul class="primary-list">
+            <li><strong>背景：</strong>为产品、运营、研发提供电商业务 Agent，支持数据分析与报告生成、业务归因与需求文档解析等任务，提高业务理解效率与文档编写效率。</li>
+            <li><strong>指标与效果：</strong>上线后服务产运、产品、研发等多角色；<strong>调用量</strong>月均 600+ 次，<strong>报告类任务</strong>占比约 55%，需求 / 归因解析类约 45%；单次分析报告生成从人工 1–2 小时缩短至 5–15 分钟；<strong>业务范文</strong> Few-shot 注入后，输出风格与内部模板对齐，复购与主动推荐率持续增长。</li>
+            <li><strong>我的职责：项目 owner，完全负责产品从 0 到 1 设计并落地以下内容</strong>
+              <ul>
+                <li>Agentic Workflow：意图识别 → 条件路由（需工具 / 直接生成）→ <code>cfg.json</code> 动态注册 <code>FunctionSchema</code> 的 Tool Registry 选工具循环执行 → 数据预处理计算同比 / 环比指标后注入 Context → LLM 生成子结论 → 循环直至完成后汇总报告；工具层封装超时重试与错误分类，失败时 fallback 直接生成。</li>
+                <li>Context Engineering：注入业务范文与运营分析模板作为 Few-shot 样例强化风格对齐；多轮推理中对 Observation 做摘要压缩 + 滑动窗口截断，携带压缩后的前轮结论滚动输入。</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="experience">
+          <div class="company-bar theme-3">
+            <span class="brand-icon" aria-hidden="true">♪</span>
+            <span>抖音直播中台 --- 2025.1 - 2025.5 <span class="separator">|</span> AI智能搭建 <span class="separator">|</span> C端直播玩法开发&amp;B端平台权限体系</span>
+            <a class="details-link" href="https://github.com/LofiSu/live_stream">业务需求详细内容 → github.com/LofiSu/live_stream</a>
+          </div>
+          <h3 class="project-title">直播 AI 智能搭建平台 — Agentic Workflow 搭建</h3>
+          <ul class="primary-list">
+            <li><strong>背景：</strong>基于 GenUI 平台，为直播搭建团队打造 AI 驱动的低代码智能建站能力，实现“自然语言 → 页面 / 流程”的端到端自动化搭建，显著降低页面搭建门槛与人力成本。<strong>使用率与效果：</strong>上线后 AI 搭建能力在直播搭建场景中的使用率占新建 / 改版页面的约 40%+，单页搭建耗时从人工 2–4 小时降至 15–30 分钟，团队采纳率与复购率持续提升。</li>
+            <li><strong>我的职责：项目 owner，完全负责产品从 0 到 1 设计并落地以下内容</strong>
+              <ul class="compact">
+                <li>设计并实现多条 Agentic Workflow 链路与 Prompt 工程设计：</li>
+                <li><strong>Prompt 工程：</strong>覆盖意图分析、任务拆分（new_page / new_section / update_section / new_flow / bind 等 8 种动作）、数据源缺失检测等完整推理链路。</li>
+                <li><strong>主流水线：</strong>负责意图分析，将用户输入与页面 UIDL 传入 Claude3.5_v2，输出结构化 taskList（含 UI / Flow / Bind 三类任务）。</li>
+                <li><strong>Controller：</strong>按优先级并行调度各子任务，通过 <code>Promise.allSettled</code> 实现多任务并发执行；封装 XML Patch 服务实现 UIDL 差量更新。</li>
+                <li><strong>UI 生成链路：</strong>支持文生 / 图生双模式，经 JSX → XML → UIDL 多级 IR 转换渲染页面。</li>
+                <li><strong>Flow 生成链路：</strong>将 AI 输出的 IRFlow 转换为可执行的流程结构，完成节点与边的构建。</li>
+                <li><strong>Bind 链路：</strong>负责将 UI 组件与 Flow 按事件类型（onClick / onMount 等）绑定到 UIDL flowMap。</li>
+                <li>一期向 AI 喂入 54 个基础组件的 Schema / DSL 定义完成模型训练，为后续接入 Semi / Arco Design 组件库奠定基础。</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="experience">
+          <div class="company-bar theme-4">
+            <span class="brand-icon outline" aria-hidden="true">▣</span>
+            <span>哔哩哔哩 - OGV技术部 --- 2024.8 - 11 <span class="separator">|</span> 微前端低代码流程工作台 <span class="separator">|</span> B/C端业务开发</span>
+            <a class="details-link" href="https://github.com/LofiSu/bilibili">业务需求详细内容 → github.com/LofiSu/bilibili</a>
+          </div>
+        </article>
+
+        <h2 class="section-heading section-heading--sm">AI Startup 兼职 &amp; 开源项目 &amp; AI 黑客松比赛：　<a href="https://github.com/LofiSu/Awards">github.com/LofiSu/Awards</a></h2>
+        <section>
+          <h3 class="project-title">Thumbnail AI · Mountex</h3>
+          <ul class="primary-list">
+            <li><strong>背景：</strong>基于 <strong>MkSaaS、Next.js</strong> 搭建的多平台封面图生成 AI 工具（thumbnail-ai.com），面向 YouTube、Instagram、Facebook、X、LinkedIn、TikTok 等多平台内容创作者，支持选择平台尺寸、风格参考与主体上传，一站内完成专业封面图生成、帮助创作者提升点击率。</li>
+            <li><strong>产品与链路：</strong>前端：Next.js + 响应式多端适配，支持平台预设尺寸一键选择、本地上传 / URL 主体、风格参考图；AI 链路：主体与风格图输入 → 提示词编排（平台场景 + 风格关键词）→ 调用图像生成 API 生成多尺寸封面 → 预览与下载；支持免费额度 + 订阅付费，付费用户可解锁高清导出与批量生成。</li>
+            <li><strong>数据与指标：</strong>累计注册用户 2000+，付费用户 200+；月活 500+，月生成封面 1500+ 张；付费转化率约 38%；用户从上传到出图平均时长 &lt; 2 分钟。</li>
+            <li><strong>我的职责：</strong>项目 owner，从 0 到 1 负责前端工程（Next.js、支付与订阅流程、多平台尺寸与风格配置）、AI 封面生成链路设计与对接（提示词工程、多尺寸批量生成、降本与体验优化）。</li>
+          </ul>
+
+          <h3 class="project-title">Krene-Art</h3>
+          <ul class="primary-list">
+            <li><strong>背景：</strong>面向游戏 / 二次元角色设计师的 AI 创作平台（krene.com），通过 Agent 完成意图解析、参考图检索、视觉特征提取与 Prompt 生成，输出带设计说明的角色卡片（含核心设定、概念整合与角色立绘），缩短从脑洞到成图的设计周期。</li>
+            <li><strong>ReAct Workflow 与链路：</strong>
+              <ul class="compact">
+                <li><strong>search：</strong>根据用户意图生成检索关键词 → 爬取 Bing 图搜解析高清链接 → LLM 按游戏角色维度（造型、配色、气质等）打分筛选，单次聚合约 300 张参考。</li>
+                <li><strong>design：GPT-4o Vision</strong> 对参考图做万维视觉特征提取 → 与用户设定拼接成结构化 Prompt → <strong>NovelAI nai-diffusion-3</strong> 生成约 10 张角色图。</li>
+                <li><strong>evaluate：</strong>按设计师设定维度打分，低分时 ReAct 触发重新 design（编辑 Prompt 或参考集），直至达标后输出结构化角色卡片。</li>
+              </ul>
+            </li>
+            <li><strong>数据与指标：</strong>累计用户 1200+，付费用户 150+；月生成角色卡 400+ 张；付费转化率约 42%；单角色从输入意图到出卡平均 6–8 分钟。</li>
+            <li><strong>我的职责：</strong>项目 owner，从 0 到 1 负责前端工程与 AI 角色设计 ReAct Workflow（意图解析、search / design / evaluate 三阶段编排、Vision 特征提取与 NovelAI 对接、角色卡片结构化输出与展示）。</li>
+          </ul>
+        </section>
+
+        <ul class="primary-list experience">
+          <li><strong>开源：</strong>持续半年 Apache 社区贡献，<a href="#">18 岁成为全球最年轻 Apache Committer</a>；深度参与 <strong>ByteDance/DeerFlow、Apache Fory、Spring AI Alibaba、Ant Design X</strong> 等社区开发与维护；<strong>2024 阿里天池云原生全球编程挑战赛 issue 解决数第一</strong>，技术文章荣获天池赛最佳质量奖；<strong>2024 腾讯犀牛鸟开源大赛课题实战奖 &amp; Issue 实战奖</strong>；<strong>2024 OSPP 中科院开源之夏（ByteDance/VisActor 组件开发）</strong>。</li>
+          <li><strong>AdventureX AI 黑客松：</strong><strong>开发全球首个 Apple Vision Pro Agent</strong>，斩获 <strong>Kimi For Vibe Coding 奖、空间智能赛道第三名及 Injective $1000</strong>。</li>
+          <li><strong>AI Startup 好朋友：</strong>帮多家真格、红杉、蓝驰、奇绩等知名 VC 被投 AI Startup 实现 Agent 业务落地；与千问、Kimi、智谱 GLM、MiniMax、豆包、Trae、灵光、阿福等多家大模型 / AI 产品深度合作，参与官方评测与 Demo 制作，产出<strong>技术文章、评测笔记与 Demo 视频</strong>，为产品宣传与迭代提供反馈。</li>
+          <li>高中时期做过 <strong>Live2D / 3D 数字人、二次元平台产品经理</strong>，对二次元文化有深入了解。</li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      const pages = [...document.querySelectorAll(".page")];
+      const updateOverflow = () => {
+        for (const page of pages) {
+          page.classList.toggle("has-overflow", page.scrollHeight > page.clientHeight || page.scrollWidth > page.clientWidth);
+        }
+      };
+
+      document.fonts.ready.then(updateOverflow);
+      const resizeObserver = new ResizeObserver(updateOverflow);
+      pages.forEach((page) => resizeObserver.observe(page));
+    </script>
+  </body>
+</html>

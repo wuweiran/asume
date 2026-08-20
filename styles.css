@@ -1,0 +1,349 @@
+:root {
+  --ink: #171717;
+  --blue: #19569a;
+  --link: #3978b4;
+  --rule: #3784c4;
+  --section-heading-color: #2649aa;
+  --section-heading-rule: #5e8abb;
+  --muted: #777;
+  --font-mixed: "Times New Roman", "Source Han Sans SC VF", "Microsoft YaHei", sans-serif;
+  --font-sans: "Source Han Sans SC VF", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #e5e5e5;
+  color: var(--ink);
+  font-family: var(--font-mixed);
+  letter-spacing: 0;
+}
+
+body {
+  padding: 16px 0;
+}
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto 16px;
+  padding: 9.5mm 10.5mm 8mm;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 14%);
+  font-size: 9.15pt;
+  line-height: 1.27;
+}
+
+.page + .page {
+  break-before: page;
+}
+
+.page.dense {
+  padding-top: 8mm;
+  font-size: 8.5pt;
+  line-height: 1.23;
+}
+
+.page.dense .experience {
+  margin-top: 1.7mm;
+}
+
+.page.dense .company-bar {
+  min-height: 6.5mm;
+  margin-bottom: 1.1mm;
+  padding-block: 0.69mm;
+  font-size: 8.6pt;
+}
+
+.page.dense .project-title {
+  margin-top: 1mm;
+  margin-bottom: 0.45mm;
+  font-size: 9.8pt;
+}
+
+.page.dense ul {
+  margin-top: 0.25mm;
+}
+
+.page.dense li {
+  margin-block: 0.15mm;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 1px;
+}
+
+strong {
+  font-weight: 700;
+}
+
+.separator {
+  font-family: var(--font-sans);
+}
+
+code {
+  padding: 0.08em 0.28em;
+  border-radius: 1px;
+  background: #f0f1f2;
+  color: #252525;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.91em;
+  font-weight: 400;
+  line-height: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.identity {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  min-height: 19mm;
+  align-items: end;
+  margin-bottom: 1.5mm;
+}
+
+.identity h1 {
+  margin: 0 0 1mm;
+  font-family: var(--font-mixed);
+  font-size: 20pt;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.identity-lines {
+  display: grid;
+  gap: 1mm;
+  font-weight: 400;
+}
+
+.identity-line {
+  display: flex;
+  gap: 2mm;
+  align-items: center;
+}
+
+.identity-line.emphasis {
+  font-weight: 700;
+}
+
+.identity-icon {
+  width: 5mm;
+  height: 4.5mm;
+  flex: 0 0 5mm;
+  object-fit: contain;
+}
+
+.section-heading {
+  margin: 2mm 0 1.5mm;
+  padding-bottom: 1mm;
+  border-bottom: 0.45mm solid var(--section-heading-rule);
+  color: var(--section-heading-color);
+  font-family: var(--font-mixed);
+  font-size: 15pt;
+  font-weight: 550;
+}
+
+.section-heading--sm {
+  font-size: 14pt;
+}
+
+.lead {
+  color: #174d8c;
+  font-family: var(--font-mixed);
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+.repo-line {
+  margin: 2.2mm 0;
+  font-size: 10.5pt;
+  font-weight: 700;
+}
+
+.experience {
+  margin-top: 2.4mm;
+  break-inside: avoid;
+}
+
+.company-bar {
+  --company-accent: #777;
+  --company-tint: #f5f5f5;
+  --company-title-color: var(--ink);
+  display: flex;
+  min-height: 7.2mm;
+  align-items: center;
+  gap: 2.2mm;
+  margin-bottom: 1.8mm;
+  padding: 0.8mm 2mm;
+  background: var(--company-tint);
+  color: var(--company-title-color);
+  font-family: var(--font-mixed);
+  font-weight: 700;
+}
+
+.company-bar.theme-1 {
+  --company-accent: #aaa8aa;
+  --company-tint: #f4f4f5;
+}
+
+.company-bar.theme-2 {
+  --company-accent: #d5aeb3;
+  --company-tint: #fef2f1;
+}
+
+.company-bar.theme-3 {
+  --company-accent: #aaa8aa;
+  --company-tint: #f4f4f5;
+}
+
+.company-bar.theme-4 {
+  --company-accent: #5fa7d2;
+  --company-tint: #eff6fe;
+  --company-title-color: var(--company-accent);
+}
+
+.brand-icon {
+  display: inline-grid;
+  width: 6.5mm;
+  height: 6.5mm;
+  flex: 0 0 6.5mm;
+  place-items: center;
+  border-radius: 1.6mm;
+  background: #111;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 10pt;
+  text-shadow: 1px 1px #ef295e, -1px -1px #25f4ee;
+}
+
+.brand-icon.outline {
+  border: 0.6mm solid #27a7d8;
+  background: #fff;
+  color: #27a7d8;
+  text-shadow: none;
+}
+
+.company-bar .details-link {
+  margin-left: auto;
+  color: var(--company-accent);
+  font-family: var(--font-mixed);
+  font-size: 0.86em;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  white-space: nowrap;
+}
+
+.project-title {
+  margin: 1.5mm 0 0.8mm;
+  color: #174d8c;
+  font-family: var(--font-mixed);
+  font-size: 10.5pt;
+  font-weight: 700;
+}
+
+ul {
+  margin: 0.5mm 0 0 4.7mm;
+  padding-left: 2.5mm;
+}
+
+ul ul {
+  margin-top: 0.4mm;
+  margin-left: 3.3mm;
+}
+
+.primary-list {
+  margin-left: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+li {
+  margin: 0.35mm 0;
+  padding-left: 0.5mm;
+}
+
+.primary-list > li {
+  position: relative;
+  padding-left: 3.55mm;
+}
+
+.primary-list > li::before {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.compact li {
+  margin: 0.18mm 0;
+}
+
+.primary-list > li + li {
+  margin-top: 0.9mm;
+}
+
+.page.dense .primary-list > li + li {
+  margin-top: 0.75mm;
+}
+
+.page.has-overflow::after {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 3px 6px;
+  background: #b42318;
+  color: white;
+  content: "内容超出 A4 页面";
+  font: 12px/1.2 var(--font-sans);
+}
+
+.inline-label {
+  font-weight: 700;
+}
+
+.small-note {
+  color: var(--muted);
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: white;
+  }
+
+  body {
+    padding: 0;
+  }
+
+  .page {
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .page.has-overflow::after {
+    display: none;
+  }
+}

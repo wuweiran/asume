@@ -1,0 +1,14 @@
+{
+  "name": "a4-resume-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "vite --host 127.0.0.1",
+    "pdf": "node export-pdf.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0",
+    "vite": "^7.1.3"
+  }
+}
