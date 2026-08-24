@@ -1,3 +1,24 @@
+@font-face {
+  font-family: "Resume Noto Sans SC";
+  src: local("Noto Sans SC");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Resume Noto Sans SC";
+  src: local("Noto Sans SC Medium");
+  font-style: normal;
+  font-weight: 500 600;
+}
+
+@font-face {
+  font-family: "Resume Noto Sans SC";
+  src: local("Noto Sans SC Black");
+  font-style: normal;
+  font-weight: 700 900;
+}
+
 :root {
   --ink: #171717;
   --blue: #19569a;
@@ -6,8 +27,8 @@
   --section-heading-color: #2649aa;
   --section-heading-rule: #5e8abb;
   --muted: #777;
-  --font-mixed: "Times New Roman", "Source Han Sans SC VF", "Microsoft YaHei", sans-serif;
-  --font-sans: "Source Han Sans SC VF", "Microsoft YaHei", sans-serif;
+  --font-mixed: "EB Garamond", "Adobe Garamond Pro", "Resume Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-sans: "Resume Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 * {
@@ -115,12 +136,25 @@ code {
   margin-bottom: 1.5mm;
 }
 
-.identity h1 {
-  margin: 0 0 1mm;
+.identity-title {
+  display: flex;
+  align-items: baseline;
+  gap: 2.2mm;
+  margin-bottom: 1mm;
+}
+
+.identity-title h1 {
+  margin: 0;
   font-family: var(--font-mixed);
   font-size: 20pt;
   font-weight: 550;
   letter-spacing: 0;
+}
+
+.identity-title > span {
+  font-size: 9.15pt;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .identity-lines {
@@ -131,7 +165,15 @@ code {
 
 .identity-line {
   display: flex;
+  min-height: 4mm;
   gap: 2mm;
+  align-items: center;
+  line-height: 1;
+}
+
+.identity-line > span {
+  display: inline-flex;
+  min-height: 4mm;
   align-items: center;
 }
 
@@ -140,9 +182,41 @@ code {
 }
 
 .identity-icon {
+  display: block;
   width: 5mm;
   height: 4.5mm;
+  max-width: 5mm;
+  max-height: 4.5mm;
   flex: 0 0 5mm;
+  object-fit: contain;
+}
+
+.identity-icon.github-icon {
+  width: 4mm;
+  height: 4mm;
+  max-width: 4mm;
+  max-height: 4mm;
+  flex-basis: 4mm;
+}
+
+.contact-line {
+  gap: 4mm;
+}
+
+.contact-item {
+  display: inline-flex;
+  min-height: 4mm;
+  align-items: center;
+  gap: 1.2mm;
+}
+
+.contact-icon {
+  display: block;
+  width: 3.4mm;
+  height: 4mm;
+  max-width: 3.4mm;
+  max-height: 4mm;
+  flex: 0 0 3.4mm;
   object-fit: contain;
 }
 
@@ -213,6 +287,49 @@ code {
   --company-accent: #5fa7d2;
   --company-tint: #eff6fe;
   --company-title-color: var(--company-accent);
+}
+
+.company-bar.theme-outlook {
+  --company-accent: #1473e6;
+  --company-tint: #f2f8ff;
+  --company-title-color: #155a9c;
+}
+
+.company-bar.theme-copilot {
+  --company-accent: #7357b8;
+  --company-tint: #f7f4fc;
+  --company-title-color: #4f3b79;
+}
+
+.company-bar.theme-microsoft {
+  --company-accent: #3776a8;
+  --company-tint: #f4f8fb;
+  --company-title-color: #315f82;
+}
+
+.company-bar.theme-taobao {
+  --company-accent: #f4511e;
+  --company-tint: #fff7f2;
+  --company-title-color: #b93810;
+}
+
+.company-bar.theme-meituan {
+  --company-accent: #c89300;
+  --company-tint: #fffae8;
+  --company-title-color: #705400;
+}
+
+.company-bar.theme-tmall {
+  --company-accent: #d91516;
+  --company-tint: #fff6f6;
+  --company-title-color: #a80f10;
+}
+
+.brand-logo {
+  width: 6.5mm;
+  height: 6.5mm;
+  flex: 0 0 6.5mm;
+  object-fit: contain;
 }
 
 .brand-icon {

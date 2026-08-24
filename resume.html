@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吴蔚然｜AI Agent 开发・后端开发</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <section class="page" aria-label="简历第一页">
+        <header class="identity">
+          <div>
+            <div class="identity-title">
+              <h1>吴蔚然</h1>
+              <span>AI Agent Developer - Backend Developer - Open to opportunities</span>
+            </div>
+            <div class="identity-lines">
+              <div class="identity-line emphasis"><img class="identity-icon github-icon" src="./assets/github.svg" alt=""><span>github.com/wuweiran</span></div>
+              <div class="identity-line contact-line">
+                <span class="contact-item"><img class="contact-icon" src="./assets/phone.svg" alt="">(+86) 138-1397-8891</span>
+                <span class="contact-item"><img class="contact-icon" src="./assets/mail.svg" alt="">wwrnfls@126.com</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <h2 class="section-heading">教育经历</h2>
+        <ul class="primary-list compact">
+          <li><strong>New York University</strong>　计算机科学硕士 <span class="separator">|</span> 美国纽约 <span class="separator">|</span> 2018.08 - 2020.05</li>
+          <li><strong>中国科学技术大学 · 少年班学院</strong>　信息安全 + 计算机科学与技术本科 <span class="separator">|</span> 2014.08 - 2018.07</li>
+        </ul>
+
+        <h2 class="section-heading">工作经历</h2>
+        <p class="lead">多年后端研发经验，2022 年加入微软后持续参与 AI Agent 项目，覆盖 Search-based RAG、Agent Capability、Runtime、Golden Set Evaluation 与 Automated Competitive Testing，具备从 Context 构建、任务执行到质量评测和生产落地的完整经验。</p>
+
+        <article class="experience">
+          <div class="company-bar theme-outlook"><img class="brand-logo" src="./assets/copilot.png" alt=""><span>微软 E+D - Outlook Copilot --- 2024.01 - 2026.08 <span class="separator">|</span> Agent 核心能力开发 &amp; 评测体系</span></div>
+
+          <h3 class="project-title">Outlook Copilot 核心能力开发 <span class="separator">|</span> Declarative Agent</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景：</strong>邮件理解与整理不是单轮生成任务，需要 <strong>Agent</strong> 根据入口动态装配 Context、调用检索与读写工具，并在多轮交互中维护 Plan 和确认边界。</li>
+            <li><strong>指标与效果：</strong>有效 Plan 确认率从 <strong>69.3% 提升至 81.5%</strong>，确认后操作完成率从 <strong>90.0% 提升至 96.4%</strong>，线上任务完成率从 <strong>62.4% 提升至 78.6%</strong>，保持 <strong>0 安全违规</strong>。</li>
+            <li><strong>我的职责：</strong>开发<strong>邮箱整理、阅读窗格洞察、附件总结</strong>三个核心场景
+              <ul>
+                <li><strong>工程化 Agent Definition：</strong>组装 Instructions、Sydney Context Config 与 Extension Manifest，并发布为 Declarative Agent 到 Microsoft 365 Copilot 平台。</li>
+                <li><strong>邮箱整理：</strong>设计 <strong>Clarify → Search → On-demand Read → Plan → Confirm → Write</strong> 链路。Insight Query 仅返回 Top-12 Snippet，必要时再按 Message ID 读取正文，写工具只接收已确认对象及资源版本。针对 <code>version_conflict</code>、<code>partial_success</code>、<code>result_unknown</code> 分别重新读取、保留成功项或沿原 Operation ID 查询，避免过期 Plan 与重复副作用。</li>
+                <li><strong>Context 与工具边界：</strong>阅读窗格洞察仅注入选区、前后段落与邮件元数据，禁止非必要搜索；附件总结按 Message ID / Attachment ID 提取内容，显式处理 Partial Extraction 并保留 Citation。</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3 class="project-title">Outlook Copilot Insight Service <span class="separator">|</span> Email Query Retrieval Pipeline</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景与目标：</strong>
+              <ul>
+                <li>Copilot 需从动态邮箱中取得实时、可信且符合用户权限的证据。</li>
+                <li>Insight Service 负责 Retrieval 与 Context Augmentation，模型负责最终 Generation。</li>
+              </ul>
+            </li>
+            <li><strong>我的职责：</strong>负责 <strong>Email Query Retrieval Pipeline</strong>，建设搜索召回、权限过滤、结果排序和性能优化能力
+              <ul>
+                <li>实现 <strong>Outlook Search 分页召回、对象级权限过滤、Message / Conversation 去重、多特征 Ranking、Top-K Selection</strong> 与候选存储。</li>
+                <li>使用 <strong>Bounded Candidate Pool、Early Stop 和 Stage Deadline</strong> 控制延迟与资源，在固定候选规模与 Deadline 内平衡 <strong>Recall、Ranking Quality、Token Cost 与 Tail Latency</strong>；设计 Timeout、Rate Limiting 与 Partial-result Degradation。</li>
+                <li>参与 <strong>Tool Contract</strong> 设计，明确 Query 参数、返回字段、候选上限与 Citation 语义。</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3 class="project-title">Outlook Copilot Evaluation <span class="separator">|</span> Golden Set + LLM Checklist + Quality Gates</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景：</strong>为稳定复现真实邮件任务并阻断 Agent、模型、Prompt 与工具迭代引入的回归，基于 <strong>SEVAL</strong> 建立评测与发布决策体系。</li>
+            <li><strong>指标与效果：</strong>Golden Set 基线：<strong>LM Checklist 87.6%</strong>、Citation <strong>96.2%</strong>、Tool Call <strong>93.8%</strong>、零安全违规。</li>
+            <li><strong>我的职责：</strong>负责评测体系、<strong>Quality Gates</strong>，以及 <strong>Golden Set Query、Grounding Data、Assertion</strong> 的持续维护
+              <ul>
+                <li>集中维护原本分散的测试邮件集合，并通过 <strong>Heron</strong> 以 <strong>eyes-off</strong> 方式脱敏真实用户 Utterance，改善其与真实输入分布的偏差。</li>
+                <li>使用 <strong>LM Checklist、Citation、Tool Call 与 Safety Metrics</strong> 配对比较 Baseline / Candidate；沿 Trace 定位 Context、Model Decision、Tool Result 或 Metric 的首次偏离，并将线上问题沉淀为长期 Regression Case。</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3 class="project-title">Outlook Copilot Competitive Analysis <span class="separator">|</span> RPA Bake-off Test 系统建设</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景与目标：</strong>为从完整产品体验角度评测 Outlook Copilot 与 Gmail Gemini 的能力差距，在 Gemini 无评测 API、两侧数据与功能边界不同的条件下，通过跨系统对齐采集可比结果。</li>
+            <li><strong>我的职责：</strong><strong>主导从零搭建</strong> Outlook Team 的 Bake-off Test System
+              <ul>
+                <li>完成自动化 <strong>User / Email / Golden Set Cross-system Mapping</strong>，实现 Data Ingestion 和 CIQ 自动匹配。</li>
+                <li>使用 <strong>Playwright</strong> 操作 Gmail Gemini 并采集 <strong>Scraping Result</strong>，完成 Query Pairing，并通过 SEVAL 平台进行 Evaluation；将 Copilot Fail / Gemini Pass 的<strong>关键 Gap </strong>纳入功能改进和长期回归。</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="experience">
+          <div class="company-bar theme-copilot"><img class="brand-logo" src="./assets/copilot.png" alt=""><span>微软 E+D - My Outlook --- 2025.11 - 2026.02 <span class="separator">|</span> 自研 Agent Runtime 稳定性维护</span></div>
+          <h3 class="project-title">My Outlook <span class="separator">|</span> Agent Runtime Stability</h3>
+          <ul class="primary-list compact">
+            <li><strong>项目简介：</strong>面向工作的 Personal Agent，通过后台扫描邮件、日历与组织信号生成 Briefing、Catch-up 和 Recommendation，并支持用户继续对话完成查询、生成和执行类任务。</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="page dense" aria-label="简历第二页">
+        <article class="experience">
+          <ul class="primary-list compact">
+            <li><strong>我的职责：</strong>参与<strong>自托管 Agent 的 AKS 部署、Runtime 维护与 Production Issue 修复</strong>
+              <ul>
+                <li><strong>MyOutlook（POS）Service</strong> 承载 Agent Loop、Dynamic Context Assembly 与 Task Orchestration；Worker Pool 通过 Azure Service Bus 异步执行持久化 Step。</li>
+                <li>沿 <strong>Service → Queue → Worker</strong> 的 End-to-end Trace 排查 Stuck Task、Duplicate Execution 与 Context Anomaly。</li>
+                <li>修复 <strong>Persistence Ordering、Lease、Idempotency、Late Attempt</strong> 及 Worker Restart 后的 Task Recovery 问题，避免 Artifact 重复生成和旧结果覆盖当前状态。</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="experience">
+          <div class="company-bar theme-microsoft"><img class="brand-logo" src="./assets/microsoft.svg" alt=""><span>微软 C+AI - Microsoft Purview --- 2022.05 - 2023.12 <span class="separator">|</span> Full-stack <span class="separator">|</span> B端工作流平台可定制性</span></div>
+          <h3 class="project-title">Purview Workflow <span class="separator">|</span> Expression 领域从零搭建</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景：</strong>Purview Workflow 为企业数据资产提供审批、通知和自动化；过去每项定制需求都需要开发新的 Action，产品与工程交付周期长。</li>
+            <li><strong>指标与效果：</strong>将定制需求从开发完整 Action 的 <strong>4–8 周</strong>，缩短为新增受控领域函数约 <strong>1 周</strong>；已有函数可由用户直接组合，整体交付效率提升约 <strong>70%</strong>，并支撑后续 Custom Action。</li>
+            <li><strong>我的职责：</strong> <strong>从零定义并落地</strong> Workflow Expression 领域
+              <ul>
+                <li><strong>Language Syntax：</strong>使用 EBNF 统一语法契约，前端基于 <strong>ANTLR</strong> 构建 Parser，后端基于 <strong>scala-parser-combinators</strong> 生成 AST；通过 Workflow Tree 遍历校验 Action 依赖与引用范围，再遍历 AST 校验函数、参数及类型。</li>
+                <li><strong>Runtime &amp; Extensibility：</strong>实现 Expression Evaluator，支持读取 Trigger Input、引用上游 Action Output，以及注册和调用自定义函数；将动态取值与判断逻辑下沉到 Action Parameter，使用户可组合已有函数，新增能力只需扩展受控函数，并复用于 Custom Action。</li>
+                <li>参与 Workflow 前后端与 Azure Logic Apps 集成，处理 Definition Validation、Execution Parameter Mapping 与线上问题。</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3 class="project-title">Security Copilot for Workflow <span class="separator">|</span> LLM-assisted Authoring &amp; Explanation</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景与目标：</strong>为 Purview Workflow 引入自然语言交互，使用模型解释已有 Workflow Definition，并根据用户需求生成可编辑的 Definition Draft。</li>
+            <li><strong>我的职责：</strong><strong>主导 LLM 接入与工程落地</strong>
+              <ul>
+                <li>实现 Workflow Definition 的自然语言解释与生成，根据现有 Definition 概括流程，并从用户需求生成可编辑草稿。</li>
+                <li>对模型结果执行 Action、Parameter、<code>runAfter</code> 与 Expression Validation，仅允许用户确认后的合法草稿保存或发布。</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="experience">
+          <div class="company-bar theme-taobao"><img class="brand-logo" src="./assets/taobao.png" alt=""><span>阿里巴巴淘系 - 虚拟商品交易 --- 2021.03 - 2022.05 <span class="separator">|</span> 后端开发 <span class="separator">|</span> C端交易链路</span></div>
+          <h3 class="project-title">淘宝虚拟商品交易平台 - 分布式任务调度</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景：</strong>虚拟商品业务持续接入新商家与交易场景，需要在保障存量链路稳定性的同时扩展商家流程，并治理长期演进形成的系统复杂度。</li>
+            <li><strong>我的职责：</strong>
+              <ul>
+                <li>开发并维护<strong>分布式工作流调度系统</strong>，支持新商家接入，覆盖任务创建、调度、执行、重试与状态收敛，每日支撑 <strong>2,200 万</strong>任务实例。</li>
+                <li>使用实用领域驱动设计重构虚拟商品交易微服务，梳理领域边界与核心交易链路。</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3 class="project-title">淘宝充值中心 - 淘宝交易中台定制流程</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景与目标：</strong>原有虚拟商品交易能力主要服务天猫 B 端商家；为支持数百淘宝商家接入、承载每年约 <strong>300 亿 GMV</strong>，需要基于淘宝交易中台“星环”定制交易流程，并打通多方系统与交付链路。</li>
+            <li><strong>我的职责：</strong>
+              <ul>
+                <li><strong>主导项目推进与跨团队协调</strong>，负责需求范围、技术方案、上下游依赖、项目节奏与验收闭环。</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="experience">
+          <div class="company-bar theme-meituan"><img class="brand-logo" src="./assets/meituan.png" alt=""><span>美团餐饮 SaaS - 收银台商户交易 &amp; 客户成功 --- 2020.06 - 2021.03 <span class="separator">|</span> 系统开发 <span class="separator">|</span> B端平台客户体系</span></div>
+          <h3 class="project-title">餐饮 SaaS 商户域平台 - 实时数据同步 + 搜索聚合 + 规则引擎</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景：</strong>客户成功平台面向 <strong>30 万+</strong>一线销售，统一管理品牌、总部、门店与客户单元，并支持“责任田”计算、下发和调整。</li>
+            <li><strong>我的职责：</strong>
+              <ul>
+                <li>参与核心<strong>商户领域设计</strong>并跨团队从零搭建领域服务；同步数仓全量与实时数据，使用 <strong>Elasticsearch</strong> 建设品牌、总部与门店搜索聚合。</li>
+                <li>实现规则引擎并维护 <strong>10 万+</strong>客户单元，使责任田下发准确率提升 <strong>45%</strong>；重构相关服务并优化接口性能，TP90 最高下降 <strong>65%</strong>。</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <h2 class="section-heading section-heading--sm">实习经历</h2>
+        <article class="experience">
+          <div class="company-bar theme-tmall"><img class="brand-logo" src="./assets/tmall.png" alt=""><span>阿里巴巴天猫国际 - 淘宝台湾战役 --- 2019.06 - 2019.08 <span class="separator">|</span> 后端开发 <span class="separator">|</span> C端商品数据开发</span></div>
+          <h3 class="project-title">淘宝台湾商品搬家工具 <span class="separator">|</span> 大规模异构数据转换</h3>
+          <ul class="primary-list compact">
+            <li><strong>背景与目标：</strong>淘宝台湾复用 Lazada 系统能力，需要将淘宝商品迁移到不同数据结构的目标系统并转换为繁体；淘宝商品关键信息大量包含在非结构化标题中，需要先提取再结构化映射。</li>
+            <li><strong>指标与效果：</strong><strong>15 分钟转换 2 亿条数据</strong>，数据召回率达 <strong>81%</strong>，商品数据完整度 <strong>70%+</strong>。</li>
+            <li><strong>我的职责：</strong><strong>主导商品搬家工具开发</strong>
+              <ul>
+                <li>使用 <strong>AliNLP</strong> 完成标题信息提取、繁简转换与结构化映射。</li>
+                <li>基于 <strong>ODPS（MaxCompute）</strong>搭建数据处理任务，支持多来源、多站点、可定制规则与定时调度。</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <h2 class="section-heading section-heading--sm">专业技能 &amp; 荣誉</h2>
+        <ul class="primary-list compact">
+          <li><strong>AI &amp; Agent：</strong>Context Engineering、Prompt Engineering、Tool Calling、Search-based RAG、Golden Set、LLM Evaluation、MCP、Skill</li>
+          <li><strong>Backend &amp; Cloud：</strong>Java、Spring Boot、Scala、ZIO、MyBatis、JUnit、Maven、DDD、Redis、MySQL、Elasticsearch、Kubernetes、Docker、Azure、TypeScript、React、Python</li>
+          <li><strong>荣誉：</strong>
+            <ul>
+              <li>Microsoft Hackathon 2024 GCR 最佳项目奖</li>
+              <li>阿里巴巴商家平台小二代码大师第二名</li>
+              <li>美团餐饮 SaaS 技术部 2020 年度最佳新人</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      const pages = [...document.querySelectorAll(".page")];
+      const updateOverflow = () => {
+        for (const page of pages) {
+          page.classList.toggle("has-overflow", page.scrollHeight > page.clientHeight || page.scrollWidth > page.clientWidth);
+        }
+      };
+
+      document.fonts.ready.then(updateOverflow);
+      const resizeObserver = new ResizeObserver(updateOverflow);
+      pages.forEach((page) => resizeObserver.observe(page));
+    </script>
+  </body>
+</html>

@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "preview": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite --host 127.0.0.1 --open /resume.html",
+    "preview:template": "vite --host 127.0.0.1 --open /index.html",
     "pdf": "node export-pdf.js"
   },
   "devDependencies": {
