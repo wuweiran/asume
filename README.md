@@ -1,28 +1,58 @@
-# A4 技术简历模板
+# A4 技术简历
 
-模板采用 HTML/CSS 制作，内容按参考图片组织为固定两页 A4。
+项目采用 HTML/CSS 制作，包含固定两页 A4 的原始模板与个人简历：
 
-## 使用
+- `index.html`：原始技术简历模板
+- `resume.html`：吴蔚然的个人简历
+- `styles.css`：两份简历共用的样式
+- `assets/`：简历使用的图标与品牌图片
+
+## 安装
 
 ```powershell
 npm install
 npx playwright install chromium
+```
+
+## 本地预览
+
+默认打开个人简历：
+
+```powershell
 npm run preview
 ```
 
-浏览器访问终端显示的地址进行预览。导出 PDF：
+预览原始模板：
+
+```powershell
+npm run preview:template
+```
+
+## 生产构建
+
+```powershell
+npm run build
+```
+
+构建产物位于 `dist/`，其中 `dist/index.html` 为原始模板，`dist/resume.html` 为个人简历。
+
+## 导出 PDF
+
+导出原始模板：
 
 ```powershell
 npm run pdf
 ```
 
-输出文件为 `resume-template.pdf`。姓名和被参考图遮挡的联系方式位于 `index.html` 顶部，可直接替换。
+输出文件默认为 `resume-template.pdf`。
 
-也可以指定输出文件名，避免已打开的 PDF 被 Windows 锁定：
+导出个人简历并指定输出文件名：
 
 ```powershell
-npm run pdf -- resume-latest.pdf
+npm run pdf -- resume.html weiran-resume.pdf
 ```
+
+PDF 为生成物，已由 `.gitignore` 排除。姓名和联系方式位于对应 HTML 顶部，可直接替换。
 
 ## 修改内容
 

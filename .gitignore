@@ -7,9 +7,24 @@ node_modules/
 # Generated resumes
 *.pdf
 
+# Local preview and debug screenshots
+/*.png
+
+# Resume assets: ignore additions unless explicitly used by the templates
+/assets/*
+!/assets/github.svg
+!/assets/graduation-cap.svg
+!/assets/mail.svg
+!/assets/phone.svg
+
+# Personal resume
+resume.html
+
 # Build and tool caches
 dist/
 .vite/
+playwright-report/
+test-results/
 
 # Logs
 *.log

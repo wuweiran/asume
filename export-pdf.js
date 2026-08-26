@@ -4,8 +4,9 @@ import path from "node:path";
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage();
-const source = pathToFileURL(path.resolve("index.html")).href;
-const outputPath = process.argv[2] ?? "resume-template.pdf";
+const sourcePath = process.argv[2] ?? "index.html";
+const outputPath = process.argv[3] ?? "resume-template.pdf";
+const source = pathToFileURL(path.resolve(sourcePath)).href;
 
 await page.goto(source, { waitUntil: "networkidle" });
 await page.pdf({
